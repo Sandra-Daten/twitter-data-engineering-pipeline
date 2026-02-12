@@ -20,14 +20,15 @@ API access → ingestion → processing → storage → visualization.
 
 ## Architecture Summary
 
+- **Environment:** Docker & Docker Compose
 - **Ingestion:** Apache NiFi  
 - **Streaming:** Apache Kafka  
 - **Processing:**  
   - Batch – Apache Spark (PySpark)  
   - Streaming – Spark Structured Streaming  
-- **Storage:** HDFS, PostgreSQL  
+- **Storage:** HDFS, PostgreSQL 
 - **Visualization:** Metabase  
-- **Environment:** Docker & Docker Compose  
+- **JDBC Driver:** PostgreSQL JDBC Driver 42.3.9 (used for Spark → PostgreSQL sink via JDBC)  
 
 Batch and streaming pipelines are clearly separated while sharing common ingestion and storage layers.
 
